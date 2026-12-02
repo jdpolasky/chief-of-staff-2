@@ -1,6 +1,6 @@
 # I Built My AI Chief of Staff on Obsidian. Would Notion Work? An Analysis of Obsidian vs. Notion
 
-*Last verified October 2026.*
+*Last verified December 2026.*
 
 *Part of the [chief-of-staff-2](https://github.com/jdpolasky/chief-of-staff-2) repo. For the full technical analysis, see [notion-vs-obsidian-deep](notion-vs-obsidian-deep.md).*
 
@@ -47,9 +47,9 @@ The difference is in how each AI reaches your content. Notion has moved fast her
 
 For a Chief of Staff system, reading across everything is the core use case. Cross-referencing your session history, your task list, your meeting notes, and your project status is what makes the system valuable. Notion narrowed this gap in 2026. What remains is where the files live, who controls them, and how much translation sits between the AI and your content.
 
-The shift to agents still favors plain files. An AI agent can live directly in a folder of markdown files: read them, write them, reorganize them, with no translation layer in between. Notion's API now accepts and returns markdown, which helps a lot, but pages are still stored in Notion's block format, very large pages get cut off, and some block types (bookmarks, embeds, link previews) don't come back as markdown at all. Plain files have no block format sitting between the AI and your content.
+The shift to agents still favors plain files. An AI agent can live directly in a folder of markdown files: read them, write them, reorganize them, with no translation layer in between. Notion's API now accepts and returns markdown, which helps a lot, but pages are still stored in Notion's block format, very large pages get cut off, and a few block types (link previews among them) don't come back as markdown yet. Plain files have no block format sitting between the AI and your content.
 
-There's also the migration question. If you've built a deep Obsidian system and want to move to Notion, budget time and expect to lose structure. Wikilinks, backlinks, and plugin metadata don't transfer cleanly. The reverse trip, Notion to Obsidian, is much easier: Obsidian's official Importer plugin can pull your workspace straight through Notion's API and turn your databases into Bases (each database keeps its main view). The broader risk with Notion is format longevity: your content lives in a proprietary database, not plain text files, and complex pages don't always export cleanly to other tools. Obsidian's files are plain text, readable in any text editor whether or not the app exists.
+There's also the migration question. If you've built a deep Obsidian system and want to move to Notion, budget time and expect to lose structure. Wikilinks, backlinks, and plugin metadata don't transfer cleanly. The reverse trip, Notion to Obsidian, is much easier: Obsidian's Importer plugin can pull your workspace straight through Notion's API and turn your databases into Bases (each database becomes a table view, and Notion boards also get a kanban view). The broader risk with Notion is format longevity: your content lives in a proprietary database, not plain text files, and complex pages don't always export cleanly to other tools. Obsidian's files are plain text, readable in any text editor whether or not the app exists.
 
 ---
 

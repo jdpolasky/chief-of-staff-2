@@ -1,6 +1,6 @@
 # Wiring Obsidian to your AI
 
-*Last updated October 2026.*
+*Last verified December 2026.*
 
 This is the connection guide. It gets your Obsidian vault talking to an AI agent, so the agent can read and write your notes directly instead of you copying and pasting. Once this is done, your Chief of Staff can actually live in your vault. Setting up the Chief of Staff system itself is a separate step, covered in [`SETUP-HUMANS.md`](SETUP-HUMANS.md).
 
@@ -24,9 +24,9 @@ Three things, all but one of them free.
 
 This part is the same no matter which AI you use. You do it once.
 
-**Install the connector plugin.** In Obsidian, open Settings, then Community plugins, then Browse. Search for **MCP Connector** by Stefano Ferri and install it. Turn it on. This plugin runs a small MCP server inside Obsidian itself, on your own machine, with its own on-device search. The server and its search run on your machine. It is the maintained successor to an older plugin called MCP Tools, which was archived in May 2026, so if an older guide points you at MCP Tools, this is what replaced it.
+**Install the connector plugin.** In Obsidian, open Settings, then Community plugins, then Browse. Search for **MCP Connector** (by istefox) and install it. Turn it on. This plugin runs a small MCP server inside Obsidian itself, on your own machine, with its own on-device search. The server and its search run on your machine. An older plugin called MCP Tools was archived by its author in May 2026, so if an older guide points you at MCP Tools, use this one instead.
 
-**Find the address.** Once the plugin is on, its settings show the address it's serving at. The usual one is `http://127.0.0.1:27200/mcp`, but copy the exact address shown in your settings and use that wherever this guide shows the usual one. That address is local to your machine and reachable by nothing outside it. Tested with MCP Connector 3.0.2, October 2026.
+**Find the address.** Once the plugin is on, its settings show the address it's serving at. The usual one is `http://127.0.0.1:27200/mcp`, but copy the exact address shown in your settings and use that wherever this guide shows the usual one. That address is local to your machine and reachable by nothing outside it. If you keep more than one vault open, the plugin also gives each vault its own address of the form `http://127.0.0.1:27200/v1/<route-id>/mcp`; use that one, since the plain address can refuse a token that more than one open vault holds. Tested with MCP Connector 3.3.0, December 2026.
 
 **Make a token.** In the plugin's settings, open the Access control panel and create a token. Copy it somewhere safe for the next step. Treat it like a password and never paste it into a note. You can make a separate token for each agent you connect, up to ten.
 
@@ -83,7 +83,7 @@ Open `~/.cursor/mcp.json` (or a project-local `.cursor/mcp.json`) and add:
 
 ### Other agents, including ones you run on open models
 
-Cline, Continue, Goose, and opencode all speak MCP too, and they are the ones people most often point at a self-hosted or open-weight model. The vault side does not change; you register the same address and token in each one's own config. The exact field name is the only thing that drifts between them, so check the client's own MCP docs for the current syntax, since these tools change often. Two known quirks: Goose calls the address field `uri` instead of `url`, and opencode marks an HTTP server with `"type": "remote"`.
+Cline, Continue, Goose, and opencode all speak MCP too, and they are the ones people most often point at a self-hosted or open-weight model. The vault side does not change; you register the same address and token in each one's own config. The exact field name is the only thing that drifts between them, so check the client's own MCP docs for the current syntax, since these tools change often. Known quirks: Goose calls the address field `uri` instead of `url`, opencode marks an HTTP server with `"type": "remote"`, Cline needs `"type": "streamableHttp"` (without it, Cline falls back to an older transport), and Continue needs `type: streamable-http`.
 
 Here is the rule that tells you which shape a client wants. If its config takes a web address (a field like `url`, `httpUrl`, or `uri`), connect straight to the address above. If its config only takes a command to launch (fields like `command` and `args`), it speaks the older local style and needs a small bridge in between:
 
@@ -104,7 +104,7 @@ Start your agent and ask it to list the files in your vault, or to read one note
 
 ## An alternative for Claude users
 
-Obsidian now ships its own official command-line tool, and Obsidian's team publishes a set of Agent Skills at [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) that teach Claude to drive it. That is a second, skills-based path that does not use the MCP server at all. Most people should use the MCP connection above, since it is the one that works across every agent. Keep the Skills route in mind if you are on Claude and want to lean on Obsidian's own tooling.
+Obsidian now ships its own official command-line tool, and Obsidian's team publishes a set of Agent Skills at [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) that teach Claude to drive it. That is a second, skills-based path that does not use the MCP server at all. Most people should use the MCP connection above, since it is the one that works across every agent. Keep the Skills route in mind if you are on Claude and want to lean on Obsidian's own tooling.
 
 ## What this does not cover
 

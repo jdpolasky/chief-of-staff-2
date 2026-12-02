@@ -1,6 +1,6 @@
 # Notion vs. Obsidian for an AI Chief of Staff: The Full Analysis
 
-*Last verified October 2026.*
+*Last verified December 2026.*
 
 *This is the deep version. For the short read, see [notion-vs-obsidian](notion-vs-obsidian.md).*
 
@@ -45,7 +45,7 @@ Notion's model is different. It's backed by venture capital, and venture investo
 **Notion:**
 - Free: a limited trial of Notion AI
 - Plus: $10 per user per month, with the same limited AI trial
-- Business: $20 per user per month (Notion advertises up to 20% off billed yearly), with full Notion AI, the Notion Agent, AI Meeting Notes, and a monthly allowance of AI credits
+- Business: $20 per user per month (Notion advertises up to 20% off billed yearly), with full Notion AI, the Notion Agent, and a monthly allowance of AI credits
 - Enterprise: custom pricing
 
 Notion AI is bundled into the Business and Enterprise plans rather than sold as a separate add-on. Since October 2026 all AI use runs on one credit system: each Business seat includes a monthly credit allowance, and extra credits cost $10 per 1,000. For a solo user on Business, the base is about $240 per year billed monthly, or as low as $192 billed yearly, before any extra credits.
@@ -83,7 +83,7 @@ For teams that need Notion's collaboration layer, this is a genuine feature. For
 - Inline writing assistance is fast and context-aware
 - Database autofill can fill in and refresh properties for you
 - Notion agents can work on a task for up to 24 hours, with their own computer and browser (October 2026)
-- Custom Agents run on triggers (AI Meeting Notes can start one), can call other Custom Agents as sub-agents, and share team-wide skills; Plan Mode (May 2026) has an agent ask clarifying questions and lay out a plan before it starts
+- Custom Agents run on triggers (Notion's meeting notetaker can start one), can call other Custom Agents as sub-agents, and share team-wide skills; Plan Mode (May 2026) has an agent ask clarifying questions and lay out a plan before it starts
 - Notion Calendar connects to your databases, and Notion's search can reach connected tools such as Slack, Google Drive, and GitHub
 
 **Notion AI weaknesses:**
@@ -98,7 +98,7 @@ For teams that need Notion's collaboration layer, this is a genuine feature. For
 
 The remaining difference is architectural: Notion's agents work inside Notion's servers and search tools. Claude works in your files. That matters most for a CoS use case, which is fundamentally about cross-referencing everything you know to help you make better decisions.
 
-The agent era still favors plain files. An agent working in a folder of markdown needs no translation layer: it reads, writes, and reorganizes files the same way you would. Notion's API now accepts and returns markdown, which narrows the gap, but pages are still stored in Notion's block format, very large pages get truncated, and some block types (bookmarks, embeds, link previews) don't come back as markdown. Obsidian has moved toward agents too: its official command-line tool exists partly to give agentic tools a way to work with your vault, and Headless Sync can give an agent a synced copy of a vault without access to your whole computer.
+The agent era still favors plain files. An agent working in a folder of markdown needs no translation layer: it reads, writes, and reorganizes files the same way you would. Notion's API now accepts and returns markdown, which narrows the gap, but pages are still stored in Notion's block format, very large pages get truncated, and a few block types (link previews among them) don't come back as markdown yet. Obsidian has moved toward agents too: its official command-line tool exists partly to give agentic tools a way to work with your vault, and Headless Sync can give an agent a synced copy of a vault without access to your whole computer.
 
 ---
 
@@ -127,9 +127,9 @@ One caveat for my own setup: when Claude reads a file, that file's content goes 
 
 ## The Plugin Ecosystem Gap
 
-Obsidian has over 9,000 community plugins and over 900 themes, now browsable on its community site at community.obsidian.md. Staples like Excalidraw, Templater, Dataview, and Tasks show up in almost every serious setup. The r/ObsidianMD subreddit and the official Discord are both large and active.
+Obsidian has over 11,000 community plugins and over 1,000 themes, now browsable on its community site at community.obsidian.md. Staples like Excalidraw, Templater, Dataview, and Tasks show up in almost every serious setup. The r/ObsidianMD subreddit and the official Discord are both large and active.
 
-Notion has no community plugin store. It has official connectors (Slack, Google Drive, GitHub, and others) and, since May 2026, a developer platform: Notion Workers, in beta, run custom code inside Notion, and an External Agents API is in alpha. That opens Notion up, but customization still runs through Notion's platform and billing. Deep customization in Obsidian depends on what its plugin developers have built, and they have built a lot. Community plugins are third-party code with access to your vault, so vet them before you install.
+Notion has no community plugin store. It has official connectors (Slack, Google Drive, GitHub, and others) and, since May 2026, a developer platform: Notion Workers, in beta, run custom code inside Notion, and an External Agents API is in private beta. That opens Notion up, but customization still runs through Notion's platform and billing. Deep customization in Obsidian depends on what its plugin developers have built, and they have built a lot. Community plugins are third-party code with access to your vault, so vet them before you install.
 
 The Smart Connections plugin, for example, runs semantic search across your vault on your own machine and surfaces related notes. It is built on the same vector embedding technology that makes RAG systems work, applied to your personal knowledge base.
 
@@ -137,7 +137,7 @@ The Smart Connections plugin, for example, runs semantic search across your vaul
 
 ## Migration: The Two Directions Are Not Equal
 
-**Notion to Obsidian:** Obsidian's official Importer plugin can pull your workspace straight through Notion's API, which is Obsidian's recommended route and turns Notion databases into Bases (each database keeps its main view), or it can import an HTML export. Obsidian advises against Notion's markdown export because it drops data. A relatively clean migration path.
+**Notion to Obsidian:** Obsidian's Importer plugin can pull your workspace straight through Notion's API, which is Obsidian's recommended route and turns Notion databases into Bases (each database becomes a table view, and Notion boards also get a kanban view), or it can import an HTML export. Obsidian advises against Notion's markdown export because it drops data. A relatively clean migration path.
 
 **Obsidian to Notion:** Notion's API now accepts markdown, so the text itself moves. The structure does not. Wikilinks do not transfer. Backlinks do not transfer. Plugin-generated metadata does not transfer. The graph structure you built over months does not transfer.
 
@@ -163,7 +163,7 @@ Templates: Notion's marketplace has a huge library of polished, ready-to-use tem
 
 ## The Middle Ground That Arrived: Obsidian Bases
 
-This is no longer something to watch. It shipped in 2025 and has matured into a core feature. Bases is a core plugin, free for every user, that brings database-like views directly onto your existing vault without creating separate databases. It reads notes you already have and gives them structure on demand, with table, list, card, and kanban views (plus a map view through the Maps plugin), filters, and formulas. The data stays in your plain markdown files, and a view is saved as a small `.base` file. Through 2026 it has kept getting steady additions (a kanban view in September, reorderable filters in October) rather than reinvention, which is what you want from a feature you build workflows on.
+This is no longer something to watch. It shipped in 2025 and has matured into a core feature. Bases is a core plugin, free for every user, that brings database-like views directly onto your existing vault without creating separate databases. It reads notes you already have and gives them structure on demand, with table, list, card, and kanban views (plus a map view through the Maps plugin), filters, and formulas. The data stays in your plain markdown files, and a view is saved as a small `.base` file. Through 2026 it has kept getting steady additions (a kanban view and reorderable filters, both in October) rather than reinvention, which is what you want from a feature you build workflows on.
 
 The philosophical difference is significant: Notion databases are containers you build and fill. Bases surfaces structure that already exists in your notes. The limits: there are no relation or rollup properties connecting one base to another, and Notion's linked-database machinery has no Obsidian equivalent yet. But for the common case, seeing the notes you already have as a sortable, filterable table, the gap is mostly closed.
 
